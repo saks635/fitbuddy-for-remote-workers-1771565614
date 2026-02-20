@@ -1,0 +1,748 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FitBuddy - Your AI-Powered Wellness Coach for Remote Work</title>
+    <meta name="description" content="FitBuddy is your AI-powered virtual fitness coach designed exclusively for remote professionals. Track workouts, nutrition, mental health, and get personalized plans to master holistic wellness.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        /* Basic Reset & Base Styles */
+        :root {
+            --primary-color: #5C6BC0; /* A nice blue/purple */
+            --secondary-color: #8C9EFF; /* Lighter shade */
+            --accent-color: #FFD700; /* Gold for highlights */
+            --text-dark: #2C3E50;
+            --text-light: #ECF0F1;
+            --bg-light: #F8F9FA;
+            --bg-dark: #34495E;
+            --border-color: #E0E0E0;
+            --shadow-light: rgba(0, 0, 0, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        h1 { font-size: 3.2em; }
+        h2 { font-size: 2.5em; }
+        h3 { font-size: 1.8em; }
+        p { margin-bottom: 1em; }
+
+        a {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background-color: var(--secondary-color);
+            transform: translateY(-2px);
+            text-decoration: none;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary-color);
+            border: 2px solid var(--primary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+        }
+
+        /* Header/Navigation */
+        header {
+            background-color: #FFFFFF;
+            padding: 20px 0;
+            box-shadow: 0 2px 5px var(--shadow-light);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8em;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li {
+            margin-left: 30px;
+        }
+
+        nav ul li a {
+            color: var(--text-dark);
+            font-weight: 600;
+            transition: color 0.3s ease;
+        }
+
+        nav ul li a:hover {
+            color: var(--primary-color);
+            text-decoration: none;
+        }
+
+        /* Hero Section */
+        #hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-light);
+            padding: 100px 0;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            min-height: 80vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: -50px;
+            width: 200px;
+            height: 200px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 10s ease-in-out infinite;
+        }
+
+        #hero::after {
+            content: '';
+            position: absolute;
+            bottom: -70px;
+            right: -70px;
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 50%;
+            animation: float 12s ease-in-out infinite reverse;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(10px, 10px); }
+            100% { transform: translate(0, 0); }
+        }
+
+
+        #hero h1 {
+            color: var(--text-light);
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        #hero p {
+            font-size: 1.5em;
+            margin-bottom: 40px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Sections General */
+        section {
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        section:nth-of-type(even) {
+            background-color: var(--bg-light);
+        }
+
+        section h2 {
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            left: 50%;
+            bottom: -10px;
+            transform: translateX(-50%);
+            width: 70px;
+            height: 4px;
+            background-color: var(--primary-color);
+            border-radius: 2px;
+        }
+
+        /* Features Section */
+        #features .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-item {
+            background-color: #FFFFFF;
+            padding: 40px 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            text-align: left;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-item .icon {
+            font-size: 3em;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .feature-item h3 {
+            margin-bottom: 15px;
+            color: var(--primary-color);
+        }
+
+        /* How It Works Section */
+        #how-it-works .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .step-item {
+            background-color: #FFFFFF;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            text-align: center;
+            position: relative;
+        }
+
+        .step-item .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            line-height: 50px;
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            border-radius: 50%;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .step-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        /* Pricing Section */
+        #pricing {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        #pricing h2 {
+            color: var(--text-light);
+        }
+
+        #pricing h2::after {
+            background-color: var(--accent-color);
+        }
+
+        .pricing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .price-card {
+            background-color: #FFFFFF;
+            color: var(--text-dark);
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px var(--shadow-light);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .price-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .price-card.highlight {
+            border: 3px solid var(--accent-color);
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+        }
+
+        .price-card h3 {
+            font-size: 2em;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .price-card .price {
+            font-size: 3em;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+
+        .price-card .price span {
+            font-size: 0.5em;
+            font-weight: 400;
+            color: #7F8C8D;
+        }
+
+        .price-card ul {
+            list-style: none;
+            text-align: left;
+            margin: 30px 0;
+            flex-grow: 1;
+        }
+
+        .price-card ul li {
+            margin-bottom: 10px;
+            padding-left: 25px;
+            position: relative;
+            color: #555;
+        }
+
+        .price-card ul li::before {
+            content: '✓'; /* Checkmark */
+            color: var(--primary-color);
+            position: absolute;
+            left: 0;
+            font-weight: 700;
+        }
+
+        .price-card .btn {
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        /* Call To Action Section */
+        #cta-section {
+            background-color: var(--primary-color);
+            color: var(--text-light);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #cta-section h2 {
+            color: var(--text-light);
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        #cta-section p {
+            font-size: 1.3em;
+            max-width: 700px;
+            margin: 0 auto 40px auto;
+        }
+
+        #cta-section .btn {
+            background-color: var(--accent-color);
+            color: var(--text-dark);
+            padding: 18px 40px;
+            font-size: 1.2em;
+        }
+
+        #cta-section .btn:hover {
+            background-color: #FFEA61;
+            transform: translateY(-3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            padding: 60px 0 30px 0;
+            text-align: center;
+            font-size: 0.9em;
+        }
+
+        footer .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            text-align: left;
+            margin-bottom: 40px;
+        }
+
+        footer .footer-col h4 {
+            color: var(--text-light);
+            margin-bottom: 20px;
+            font-size: 1.2em;
+        }
+
+        footer .footer-col ul {
+            list-style: none;
+        }
+
+        footer .footer-col ul li {
+            margin-bottom: 10px;
+        }
+
+        footer .footer-col ul li a {
+            color: var(--text-light);
+            opacity: 0.8;
+            transition: opacity 0.3s ease;
+        }
+
+        footer .footer-col ul li a:hover {
+            opacity: 1;
+            text-decoration: underline;
+        }
+
+        .social-links a {
+            display: inline-block;
+            color: var(--text-light);
+            font-size: 1.5em;
+            margin: 0 10px;
+            transition: transform 0.3s ease;
+        }
+
+        .social-links a:hover {
+            transform: translateY(-3px);
+            color: var(--accent-color);
+            text-decoration: none;
+        }
+
+        footer .copyright {
+            margin-top: 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 20px;
+            font-size: 0.8em;
+            opacity: 0.7;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            #hero h1 { font-size: 3em; }
+            #hero p { font-size: 1.3em; }
+            section h2 { font-size: 2em; }
+            .feature-grid, .steps-grid, .pricing-grid, .footer-grid {
+                grid-template-columns: 1fr;
+            }
+            nav ul { display: none; /* Hide nav for smaller screens, could add a hamburger menu */ }
+            header .container { flex-direction: column; }
+            .logo { margin-bottom: 15px; }
+        }
+
+        @media (max-width: 768px) {
+            #hero { padding: 80px 0; min-height: 60vh; }
+            #hero h1 { font-size: 2.5em; }
+            #hero p { font-size: 1.1em; }
+            section { padding: 60px 0; }
+            .feature-item, .step-item, .price-card {
+                padding: 30px 20px;
+            }
+            #cta-section h2 { font-size: 2.5em; }
+            #cta-section p { font-size: 1.1em; }
+        }
+
+        @media (max-width: 480px) {
+            #hero h1 { font-size: 2em; }
+            #hero p { font-size: 1em; }
+            .btn { padding: 12px 25px; font-size: 0.9em; }
+            section h2 { font-size: 1.8em; }
+            .price-card .price { font-size: 2.5em; }
+            #cta-section h2 { font-size: 2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="#" class="logo">FitBuddy</a>
+            <nav>
+                <ul>
+                    <li><a href="#features">Features</a></li>
+                    <li><a href="#how-it-works">How It Works</a></li>
+                    <li><a href="#pricing">Pricing</a></li>
+                    <li><a href="#cta-section" class="btn btn-outline">Start Free Trial</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container">
+                <h1>Master Your Wellness, Master Your Remote Work.</h1>
+                <p>FitBuddy is your AI-powered virtual fitness coach, designed exclusively for remote professionals to achieve holistic health, mind and body.</p>
+                <a href="#pricing" class="btn">Start Your 7-Day Free Trial</a>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section id="features">
+            <div class="container">
+                <h2>Your Holistic Wellness Partner</h2>
+                <p>FitBuddy goes beyond basic fitness, integrating every aspect of your well-being into one smart, supportive platform.</p>
+                <div class="feature-grid">
+                    <div class="feature-item">
+                        <span class="icon">🏋️‍♀️</span>
+                        <h3>Personalized AI Coaching</h3>
+                        <p>Get custom workout plans, nutrition guidance, and mental health support tailored to your unique needs and remote work schedule.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">📊</span>
+                        <h3>Holistic Wellness Tracking</h3>
+                        <p>Seamlessly track your daily workouts, meal intake, hydration, and mental well-being all in one intuitive app. See your progress at a glance.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">🧘‍♀️</span>
+                        <h3>AI-Guided Meditation</h3>
+                        <p>De-stress and refocus with personalized meditation sessions designed to combat remote work burnout and enhance mental clarity.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">🏆</span>
+                        <h3>Motivation Through Gamification</h3>
+                        <p>Stay engaged and hit your goals with fun challenges, progress tracking, and rewards that make wellness a game you'll love to win.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">📈</span>
+                        <h3>Smart Progress Insights</h3>
+                        <p>Understand your journey with insightful analytics and reports that show your improvements and help you adjust your path for optimal results.</p>
+                    </div>
+                    <div class="feature-item">
+                        <span class="icon">🍎</span>
+                        <h3>Nutrition & Hydration Tracker</h3>
+                        <p>Log your meals and water intake effortlessly. FitBuddy provides smart suggestions to help you maintain a balanced and healthy diet.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How It Works Section -->
+        <section id="how-it-works">
+            <div class="container">
+                <h2>Wellness Made Simple, Step-by-Step</h2>
+                <p>Getting started with FitBuddy is easy. Here's how you'll transform your remote work lifestyle:</p>
+                <div class="steps-grid">
+                    <div class="step-item">
+                        <div class="step-number">1</div>
+                        <h3>Sign Up & Personalize</h3>
+                        <p>Create your profile, tell FitBuddy about your goals, fitness level, and preferences. Our AI learns you.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">2</div>
+                        <h3>Receive Your Plan</h3>
+                        <p>Get a custom daily plan for workouts, nutrition, and mental check-ins, delivered straight to your device.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">3</div>
+                        <h3>Engage & Track</h3>
+                        <p>Follow your personalized routines, log your meals, and complete quick mental health check-ins.</p>
+                    </div>
+                    <div class="step-item">
+                        <div class="step-number">4</div>
+                        <h3>Stay Motivated</h3>
+                        <p>Earn points, unlock achievements, and see your progress visualized, keeping you on track and inspired.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Pricing Section -->
+        <section id="pricing">
+            <div class="container">
+                <h2>Flexible Plans for Every Remote Professional</h2>
+                <p>Choose the FitBuddy plan that best fits your wellness journey. Start with a free trial, no credit card required!</p>
+                <div class="pricing-grid">
+                    <div class="price-card">
+                        <h3>Free Trial</h3>
+                        <p class="price">0<span>/month</span></p>
+                        <p>Experience FitBuddy for 7 days, absolutely free.</p>
+                        <ul>
+                            <li>Full access to all features</li>
+                            <li>Personalized AI Coach</li>
+                            <li>Workout & Nutrition Tracking</li>
+                            <li>AI-Guided Meditation</li>
+                            <li>Gamified Challenges</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">Start Free Trial</a>
+                    </div>
+                    <div class="price-card highlight">
+                        <h3>FitBuddy Solo</h3>
+                        <p class="price">$9.99<span>/month</span></p>
+                        <p>Perfect for individuals committed to their personal wellness.</p>
+                        <ul>
+                            <li>Personalized AI Coach</li>
+                            <li>Workout & Nutrition Tracking</li>
+                            <li>AI-Guided Meditation</li>
+                            <li>Gamified Challenges</li>
+                            <li>Basic Analytics & Reports</li>
+                            <li>Email Support</li>
+                        </ul>
+                        <a href="#" class="btn">Get Started</a>
+                        <p style="font-size: 0.9em; margin-top: 15px;">Save 17% with annual plan: $99.99/year</p>
+                    </div>
+                    <div class="price-card">
+                        <h3>FitBuddy Pro</h3>
+                        <p class="price">$19.99<span>/month</span></p>
+                        <p>Elevate your wellness with advanced features and dedicated support.</p>
+                        <ul>
+                            <li>Everything in Solo, plus:</li>
+                            <li>Advanced Analytics & Insights</li>
+                            <li>Priority Customer Support</li>
+                            <li>Exclusive Wellness Workshops</li>
+                            <li>Integrations with Wearables (Apple Health, Google Fit)</li>
+                            <li>Customizable Training Plans</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">Go Pro</a>
+                        <p style="font-size: 0.9em; margin-top: 15px;">Save 17% with annual plan: $199.99/year</p>
+                    </div>
+                    <div class="price-card">
+                        <h3>FitBuddy Teams</h3>
+                        <p class="price">Custom</p>
+                        <p>Empower your entire remote workforce with corporate wellness.</p>
+                        <ul>
+                            <li>Centralized Admin Dashboard</li>
+                            <li>Team Challenges & Leaderboards</li>
+                            <li>Dedicated Account Manager</li>
+                            <li>Onboarding & Support</li>
+                            <li>Custom Reporting</li>
+                            <li>Volume Discounts</li>
+                        </ul>
+                        <a href="#" class="btn btn-outline">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Call To Action Section -->
+        <section id="cta-section">
+            <div class="container">
+                <h2>Ready to Redefine Your Remote Wellness?</h2>
+                <p>Join thousands of remote professionals who are transforming their health, happiness, and productivity with FitBuddy. Your journey to a healthier you starts now!</p>
+                <a href="#pricing" class="btn">Get Started with a Free Trial</a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <h4>FitBuddy</h4>
+                    <p>Your AI-powered virtual fitness coach for remote workers. Achieve holistic wellness, mind and body.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#features">Features</a></li>
+                        <li><a href="#how-it-works">How It Works</a></li>
+                        <li><a href="#pricing">Pricing</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">FAQ</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Careers</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Legal</h4>
+                    <ul>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                        <li><a href="#">Cookie Policy</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#" aria-label="LinkedIn"><img src="https://img.icons8.com/ios-filled/50/ffffff/linkedin.png" alt="LinkedIn" width="24" height="24"></a>
+                <a href="#" aria-label="Twitter"><img src="https://img.icons8.com/ios-filled/50/ffffff/twitterx--v1.png" alt="Twitter" width="24" height="24"></a>
+                <a href="#" aria-label="Instagram"><img src="https://img.icons8.com/ios-filled/50/ffffff/instagram-new--v1.png" alt="Instagram" width="24" height="24"></a>
+                <a href="#" aria-label="Facebook"><img src="https://img.icons8.com/ios-filled/50/ffffff/facebook-new.png" alt="Facebook" width="24" height="24"></a>
+            </div>
+            <p class="copyright">&copy; 2023 FitBuddy. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Optional: Add JavaScript for smooth scrolling or other interactions -->
+    <script>
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
+```
